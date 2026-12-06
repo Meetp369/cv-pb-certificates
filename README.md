@@ -9,7 +9,7 @@ Code for the Statistical Learning Theory final project (Arizona State University
 
 Cross-validation (CV) chooses good hyperparameters using all the data but gives no guarantee on the error of the deployed model. A hold-out set gives a guarantee but leaves less data for training. **CV-PB** does both with the same data: it selects the model by CV, then certifies it with a PAC-Bayes bound. This is valid because a PAC-Bayes bound holds simultaneously for every posterior, so the posterior can be chosen by any rule, including CV.
 
-For random-feature linear classifiers with Gaussian posteriors, the stochastic error, the KL divergence and the bound are all computed in closed form, without sampling.
+For random-feature linear classifiers with Gaussian posteriors, the stochastic error, the KL divergence, and the bound are all computed in closed form, without sampling.
 
 ## Main results (280 runs: 4 datasets, n = 50 to 400, 20 repeats)
 
