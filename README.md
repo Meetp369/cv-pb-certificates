@@ -1,7 +1,9 @@
 # Select by Cross-Validation, Certify by PAC-Bayes
 
+[![tests](https://github.com/Meetp369/cv-pb-certificates/actions/workflows/tests.yml/badge.svg)](https://github.com/Meetp369/cv-pb-certificates/actions/workflows/tests.yml)
+
 Code for the Statistical Learning Theory final project (Arizona State University, Fall 2026):
-**"Select by Cross-Validation, Certify by PAC-Bayes: Validation-Free Generalization Certificates for Random-Feature Classifiers"** by Meet Babubhai Patel.
+**"Select by Cross-Validation, Certify by PAC-Bayes: Validation-Free Generalization Certificates for Random-Feature Classifiers"** by Meet Babubhai Patel and Hetansh Jigarbhai Patel.
 
 ## The idea
 
@@ -23,11 +25,34 @@ For random-feature linear classifiers with Gaussian posteriors, the stochastic e
 
 ```bash
 pip install -r requirements.txt
-python pbselect.py   # runs all experiments (about 2-3 minutes on a laptop CPU), writes results/results.json
+python pbselect.py   # full experiment grid from the report (about 2-3 minutes), writes results/results.json
 python analyze.py    # makes the figures and the LaTeX results table in results/
 ```
 
 All datasets ship with scikit-learn (Breast cancer, Digits, Wine, and a synthetic `make_classification` task), so nothing needs to be downloaded. Seeds are fixed, so the numbers match the report exactly.
+
+### Quick runs
+
+```bash
+python pbselect.py --reps 3 --sizes 50 100            # fewer repetitions and sizes
+python pbselect.py --datasets breast wine             # a subset of datasets (matched by name)
+python pbselect.py --reps 1 --sizes 50 --datasets wine --out smoke.json
+```
+
+`python pbselect.py --help` lists all options. `analyze.py` expects the full default run.
+
+### Demo notebook
+
+`demo.ipynb` walks through CV-PB on a single split of the Breast cancer data: ridge path, CV choice, certificate on the same data, and comparison with hold-out.
+
+## Tests
+
+```bash
+pip install pytest
+pytest -q
+```
+
+The tests in `tests/test_bounds.py` check each closed-form quantity against an independent computation: the Gibbs risk against Monte Carlo sampling, the Gaussian KL against the general multivariate formula, the kl-inverse against its defining equation and Pinsker's inequality, the margin-derandomisation inequality, and the kernel-form ridge path against the direct solution. GitHub Actions runs them, plus a quick smoke run of the experiments, on every push.
 
 ## Files
 
@@ -35,6 +60,9 @@ All datasets ship with scikit-learn (Breast cancer, Digits, Wine, and a syntheti
 | --- | --- |
 | `pbselect.py` | Method and experiments: random ReLU features, ridge path, closed-form PAC-Bayes certificates (zero-mean and data-dependent priors with union bound), margin derandomization, CV-PB, PB-Select, hold-out, Rademacher and VC baselines |
 | `analyze.py` | Summary statistics, figures and the main results table |
+| `demo.ipynb` | Step-by-step walkthrough on one dataset |
+| `tests/test_bounds.py` | Unit tests for the PAC-Bayes computations |
+| `.github/workflows/tests.yml` | Continuous integration: tests and a smoke run on every push |
 | `figures/` | The five figures used in the report |
 
 ## Key references
@@ -46,6 +74,11 @@ All datasets ship with scikit-learn (Breast cancer, Digits, Wine, and a syntheti
 - A. Rahimi and B. Recht (2007); Y. Cho and L. K. Saul (2009): random features and the arc-cosine (ReLU) kernel.
 
 The full reference list is in the report.
+
+## Contributors
+
+- Meet Babubhai Patel
+- Hetansh Jigarbhai Patel
 
 ## License
 

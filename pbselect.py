@@ -197,8 +197,12 @@ def one_run(X, y, n, seed):
     return r
 
 # ------------------------------------------------------------------ main experiment grid
-def main(reps=20):
-    D = datasets(); sizes = [50, 100, 200, 400]
+def main(reps=20, sizes=(50, 100, 200, 400), only=None):
+    """Run the experiment grid. `only` = list of dataset-name substrings to keep (default: all)."""
+    D = datasets()
+    if only:
+        D = {k: v for k, v in D.items() if any(o.lower() in k.lower() for o in only)}
+        if not D: raise SystemExit(f"no dataset matches {only}; choose from: {', '.join(datasets())}")
     allres = {}
     for name, (X, y) in D.items():
         allres[name] = {}
@@ -213,6 +217,14 @@ def main(reps=20):
     return allres
 
 if __name__ == "__main__":
-    t0 = time.time(); res = main()
-    json.dump(res, open(OUT + "results.json", "w"), default=float)
+    import argparse
+    ap = argparse.ArgumentParser(description="CV-PB experiments: select by cross-validation, certify by PAC-Bayes.")
+    ap.add_argument("--reps", type=int, default=20, help="repetitions per setting (default 20, as in the report)")
+    ap.add_argument("--sizes", type=int, nargs="+", default=[50, 100, 200, 400], help="training sizes n")
+    ap.add_argument("--datasets", nargs="+", default=None,
+                    help="subset of datasets by name, e.g. --datasets breast wine (default: all four)")
+    ap.add_argument("--out", default="results.json", help="output file inside results/ (default results.json)")
+    a = ap.parse_args()
+    t0 = time.time(); res = main(reps=a.reps, sizes=a.sizes, only=a.datasets)
+    json.dump(res, open(OUT + a.out, "w"), default=float)
     print("total %.1fs" % (time.time() - t0))
