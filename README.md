@@ -69,7 +69,7 @@ The tests in `tests/test_bounds.py` check each closed-form quantity against an i
 
 - M. Seeger (2002); A. Maurer (2004): the PAC-Bayes-kl bound used here.
 - J. Langford and J. Shawe-Taylor (2002), *PAC-Bayes & margins*.
-- E. Parrado-Hernández et al. (2012), *PAC-Bayes bounds with data dependent priors*.
+- E. Parrado-Hernández et al. (2012), *PAC-Bayes bounds with data-dependent priors*.
 - G. K. Dziugaite and D. M. Roy (2017), *Computing nonvacuous generalization bounds for deep (stochastic) neural networks*.
 - A. Rahimi and B. Recht (2007); Y. Cho and L. K. Saul (2009): random features and the arc-cosine (ReLU) kernel.
 
